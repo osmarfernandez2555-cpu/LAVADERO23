@@ -147,6 +147,12 @@ section{padding:64px 0}
 .f input[aria-invalid=true]{border-color:var(--red-ink)}
 .err{color:var(--red-ink);font-size:14px;margin-top:6px;display:none}
 .f.bad .err{display:block}
+.dom{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;margin-top:6px;padding:18px;border-radius:12px;border:1px dashed var(--line-2);background:var(--panel-2)}
+.dom>svg{color:var(--red);margin-top:2px}
+.dom-t b{display:block;font-weight:700}
+.dom-t span{display:block;color:var(--soft);font-size:15px;margin-top:2px}
+.dom-btn{grid-column:1/3;min-height:48px;font-size:16px}
+@media (min-width:760px){.dom{grid-template-columns:auto 1fr auto;align-items:center}.dom-btn{grid-column:auto}}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .seg label{display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 14px;border-radius:10px;border:1px solid var(--line-2);cursor:pointer;font-weight:600;line-height:1.2;margin:0}
 .seg label small{display:block;font-weight:400;color:var(--dim);font-size:13px}
@@ -250,7 +256,7 @@ footer img{height:22px;width:auto;opacity:.85}
 <header class="top">
   <div class="wrap">
     <a href="#" aria-label="Estación 23, inicio"><img class="logo" src="img/logo.png" alt="Estación 23" width="619" height="127"></a>
-    <a class="top-cta" id="topWa" href="https://wa.me/5493515953050" target="_blank" rel="noopener">
+    <a class="top-cta" id="topWa" href="https://api.whatsapp.com/send?phone=5493515953050&amp;text=Hola%20Estaci%C3%B3n%2023!%20Quiero%20hacer%20una%20consulta" target="_blank" rel="noopener">
       <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.65-4.53A8.5 8.5 0 1 1 7.5 19.4L3 21z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.5-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2L9 9.5z"/></svg>
       <span>351 595-3050</span>
     </a>
@@ -274,7 +280,7 @@ footer img{height:22px;width:auto;opacity:.85}
       <div class="facts">
         <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Turnos cada 40 min</span>
         <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Francisco de Toledo 1630</span>
-        <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>También a domicilio</span>
+        <a class="domLink" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;color:inherit"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>A domicilio: consultá por WhatsApp</a>
       </div>
     </div>
     <div class="cmp" data-cmp style="--p:52%">
@@ -325,22 +331,11 @@ footer img{height:22px;width:auto;opacity:.85}
               <label for="telefono">Tu WhatsApp <span class="opt">(opcional)</span></label>
               <input type="tel" id="telefono" autocomplete="tel" inputmode="tel" placeholder="Ej: 351 555-1234" maxlength="30">
             </div>
-            <div class="f">
-              <label id="lugarLbl">¿Dónde?</label>
-              <div class="seg" role="radiogroup" aria-labelledby="lugarLbl">
-                <label><input type="radio" name="lugar" value="local" checked>
-                  <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-                  <span>En el local<small>Francisco de Toledo 1630</small></span></label>
-                <label><input type="radio" name="lugar" value="domicilio">
-                  <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>
-                  <span>A domicilio<small>Córdoba y Gran Córdoba</small></span></label>
-              </div>
-            </div>
-            <div class="f" id="fDireccion" hidden>
-              <label for="direccion">Dirección</label>
-              <input type="text" id="direccion" autocomplete="street-address" placeholder="Calle, número y barrio" maxlength="120">
-              <div class="err">Necesitamos la dirección para ir.</div>
-            </div>
+          <div class="dom">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>
+            <div class="dom-t"><b>¿Lo querés a domicilio?</b><span>Los turnos de esta página son en el local. El servicio a domicilio (Córdoba y Gran Córdoba) se coordina directo por WhatsApp.</span></div>
+            <a class="btn btn-ghost dom-btn" id="domWa" href="#" target="_blank" rel="noopener">Consultar a domicilio</a>
+          </div>
           </div>
         </div>
       </div>
@@ -350,7 +345,7 @@ footer img{height:22px;width:auto;opacity:.85}
         <dl>
           <div><dt>Día</dt><dd id="sDia">Elegí un día</dd></div>
           <div><dt>Hora</dt><dd id="sHora" class="num">—</dd></div>
-          <div><dt>Lugar</dt><dd id="sLugar">En el local</dd></div>
+          <div><dt>Lugar</dt><dd>En el local</dd></div>
         </dl>
         <ul id="sSvc"><li><span style="color:var(--dim)">Todavía no elegiste servicios</span></li></ul>
         <div class="total"><small>Total estimado</small><b class="num" id="sTotal">$0</b></div>
@@ -414,7 +409,7 @@ footer img{height:22px;width:auto;opacity:.85}
       </div>
       <div class="info-item">
         <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>
-        <div><h4>A domicilio</h4><p>Córdoba Capital y Gran Córdoba</p></div>
+        <div><h4>A domicilio</h4><a class="domLink" href="#" target="_blank" rel="noopener">Córdoba Capital y Gran Córdoba · consultá por WhatsApp</a></div>
       </div>
       <div class="info-item">
         <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>
@@ -603,12 +598,11 @@ function renderSlots(){
 function seleccion(){
   return S.cfg.servicios.filter(s => S.qty[s.id]).map(s => ({id:s.id, nombre:s.nombre, cantidad:S.qty[s.id], subtotal:s.precio*S.qty[s.id]}));
 }
-const lugar = () => document.querySelector('input[name=lugar]:checked').value;
 function resumen(){
   const sel = seleccion(), total = sel.reduce((a,s)=>a+s.subtotal,0);
   $('#sDia').textContent = S.fecha ? fmtLargo(S.fecha) : 'Elegí un día';
   $('#sHora').textContent = S.hora ? S.hora + ' hs' : '—';
-  $('#sLugar').textContent = lugar() === 'domicilio' ? 'A domicilio' : 'En el local';
+  actualizarDomicilio(sel);
   const ul = $('#sSvc'); ul.textContent = '';
   if (!sel.length) ul.innerHTML = '<li><span style="color:var(--dim)">Todavía no elegiste servicios</span></li>';
   sel.forEach(s => { const li = document.createElement('li'); li.innerHTML = '<span></span><span class="num"></span>';
@@ -626,29 +620,43 @@ function validar(){
   const sel = seleccion();
   if (!sel.length) return {msg:'Elegí al menos un servicio.', el:'#stepSvc'};
   if (!S.fecha || !S.hora) return {msg:'Elegí el día y el horario.', el:'#stepDay'};
-  const n = $('#nombre').value.trim(), v = $('#vehiculo').value.trim(), dir = $('#direccion').value.trim();
+  const n = $('#nombre').value.trim(), v = $('#vehiculo').value.trim();
   marcar('fNombre', n.length < 2); marcar('fVehiculo', v.length < 2);
-  const dom = lugar() === 'domicilio'; marcar('fDireccion', dom && dir.length < 4);
   if (n.length < 2) return {msg:'Falta tu nombre.', el:'#nombre', focus:true};
   if (v.length < 2) return {msg:'Falta el vehículo.', el:'#vehiculo', focus:true};
-  if (dom && dir.length < 4) return {msg:'Falta la dirección para ir a domicilio.', el:'#direccion', focus:true};
   return null;
 }
 function mensajeWa(r){
   const lineas = [
-    'Hola Estación 23! Quiero confirmar mi turno:',
+    '*Hola Estación 23! Quiero confirmar mi turno*',
     '',
-    `Día: ${fmtLargo(r.fecha)}`,
-    `Hora: ${r.hora} hs`,
-    `Servicios: ${r.servicios.map(s => s.nombre + (s.cantidad>1?` x${s.cantidad}`:'') + ` (${money(s.subtotal)})`).join(', ')}`,
-    `Total estimado: ${money(r.total)}`,
-    `Vehículo: ${r.vehiculo}`,
-    `Lugar: ${r.lugar === 'domicilio' ? 'A domicilio, ' + r.direccion : 'En el local (Francisco de Toledo 1630)'}`,
-    `Nombre: ${r.nombre}`,
+    `*Día:* ${fmtLargo(r.fecha)}`,
+    `*Horario:* ${r.hora} hs`,
+    '',
+    '*Servicios elegidos:*',
+    ...r.servicios.map(s => `- ${s.nombre}${s.cantidad>1 ? ` x${s.cantidad}` : ''}: ${money(s.subtotal)}`),
+    `*Total estimado:* ${money(r.total)}`,
+    '',
+    `*Vehículo:* ${r.vehiculo}`,
+    '*Lugar:* En el local (Francisco de Toledo 1630)',
+    `*Nombre:* ${r.nombre}`,
   ];
-  if (r.telefono) lineas.push(`Mi WhatsApp: ${r.telefono}`);
+  if (r.telefono) lineas.push(`*Mi WhatsApp:* ${r.telefono}`);
   lineas.push('', `Código de turno: ${r.id}`);
-  return `https://wa.me/${S.cfg.whatsapp}?text=${encodeURIComponent(lineas.join('\n'))}`;
+  return waUrl(lineas.join('\n'));
+}
+// api.whatsapp.com conserva el texto en todos los navegadores (wa.me a veces lo pierde al redirigir, por ejemplo dentro de Instagram)
+function waUrl(texto){ return `https://api.whatsapp.com/send?phone=${S.cfg.whatsapp}&text=${encodeURIComponent(texto)}`; }
+// A domicilio: sin turno, consulta directa por WhatsApp con lo que haya elegido
+function actualizarDomicilio(sel){
+  const l = ['*Hola Estación 23! Quiero consultar por el servicio a domicilio*'];
+  if (sel.length) { l.push('', '*Servicios que me interesan:*', ...sel.map(s => `- ${s.nombre}${s.cantidad>1?` x${s.cantidad}`:''}: ${money(s.subtotal)}`)); }
+  const n = $('#nombre').value.trim(), v = $('#vehiculo').value.trim();
+  if (v) l.push('', `*Vehículo:* ${v}`);
+  if (n) l.push(`*Nombre:* ${n}`);
+  l.push('', '*Mi dirección:* ');
+  const url = waUrl(l.join('\n'));
+  $('#domWa').href = url; document.querySelectorAll('.domLink').forEach(a => a.href = url);
 }
 function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(()=>t.classList.remove('on'), 4200); }
 function errorForm(msg){ const e = $('#formErr'); e.textContent = msg; e.classList.toggle('on', !!msg); }
@@ -666,7 +674,7 @@ async function reservar(){
     fecha:S.fecha, hora:S.hora,
     servicios: seleccion().map(s => ({id:s.id, cantidad:s.cantidad})),
     nombre:$('#nombre').value.trim(), vehiculo:$('#vehiculo').value.trim(), telefono:$('#telefono').value.trim(),
-    lugar:lugar(), direccion:$('#direccion').value.trim()
+    lugar:'local'
   };
   S.enviando = true; setBusy(true);
   try {
@@ -724,7 +732,7 @@ async function init(){
   try {
     const cfg = await api('/api/config');
     S.cfg = cfg; S.modo = 'api';
-    $('#topWa').href = `https://wa.me/${cfg.whatsapp}`;
+    $('#topWa').href = waUrl('Hola Estación 23! Quiero hacer una consulta');
   } catch {
     S.modo = 'local'; $('#preview').classList.add('on');
   }
@@ -734,10 +742,7 @@ async function init(){
   catch { if (S.modo === 'api') { S.modo = 'local'; $('#preview').classList.add('on'); S.dias = dispLocal().dias; } }
   renderDias(); renderSlots(); resumen();
 
-  document.querySelectorAll('input[name=lugar]').forEach(i => i.addEventListener('change', () => {
-    const dom = lugar() === 'domicilio'; $('#fDireccion').hidden = !dom; if (dom) $('#direccion').focus(); resumen();
-  }));
-  ['nombre','vehiculo','direccion'].forEach(id => $('#'+id).addEventListener('input', () => marcar('f'+id[0].toUpperCase()+id.slice(1), false)));
+  ['nombre','vehiculo'].forEach(id => $('#'+id).addEventListener('input', () => { marcar('f'+id[0].toUpperCase()+id.slice(1), false); actualizarDomicilio(seleccion()); }));
   $('#go').addEventListener('click', reservar);
   $('#goM').addEventListener('click', reservar);
   $('#dClose').addEventListener('click', cerrarExito);
