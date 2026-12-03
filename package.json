@@ -1,0 +1,9 @@
+{
+  "name": "estacion23-turnero",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Turnero de Estación 23 con confirmación por WhatsApp",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}

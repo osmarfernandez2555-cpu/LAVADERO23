@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Estación 23 · Sacá tu turno</title>
+<meta name="description" content="Lavado, pulido, ópticas, motor y tapizados en Córdoba. Elegí tu turno y confirmalo por WhatsApp.">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Exo+2:ital,wght@1,700;1,800;1,900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0a0a0b; --panel:#131315; --panel-2:#1a1a1d; --line:#2a2a2f; --line-2:#3a3a40;
+  --text:#f4f4f5; --soft:#b9b9c0; --dim:#8c8c95;
+  --red:#f0333b; --red-deep:#d61f28; --red-ink:#ff6b70;
+  --ok:#3ddc84;
+  --r:14px; --r-sm:10px;
+  --display:"Exo 2", "Barlow", sans-serif; --body:"Barlow", system-ui, sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--ink);color:var(--text);font:400 17px/1.5 var(--body);-webkit-text-size-adjust:100%;scroll-behavior:smooth;scrollbar-color:var(--line-2) var(--ink)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+body{min-height:100dvh;overflow-x:hidden}
+::selection{background:var(--red);color:#fff}
+::-webkit-scrollbar{width:10px;height:8px}::-webkit-scrollbar-track{background:var(--ink)}::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:8px}
+:focus-visible{outline:2px solid var(--red-ink);outline-offset:3px;border-radius:6px}
+img{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:3px}
+button,input{font:inherit;color:inherit}
+input{caret-color:var(--red)}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.num{font-variant-numeric:tabular-nums}
+svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Header */
+.top{position:sticky;top:0;z-index:20;background:rgba(10,10,11,.86);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{height:30px;width:auto}
+.top-cta{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line-2);text-decoration:none;font-weight:600;font-size:15px;transition:border-color .2s,background .2s}
+.top-cta:hover{border-color:var(--red);background:rgba(240,51,59,.08)}
+
+/* Hero */
+.hero{position:relative;padding:40px 0 56px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:70vw;height:70vw;max-width:820px;max-height:820px;background:radial-gradient(closest-side,rgba(240,51,59,.20),transparent 70%);pointer-events:none}
+.speed{position:absolute;left:0;right:0;top:0;height:100%;pointer-events:none;opacity:.5;
+  background:repeating-linear-gradient(-62deg,transparent 0 46px,rgba(255,255,255,.025) 46px 48px)}
+.hero .wrap{position:relative;display:grid;gap:36px}
+.hero h1{font:900 italic clamp(44px,11vw,88px)/.92 var(--display);letter-spacing:-.03em;text-transform:uppercase;text-wrap:balance}
+.hero h1 em{font-style:inherit;color:var(--red)}
+.hero p.lead{margin-top:18px;color:var(--soft);font-size:clamp(17px,2.2vw,20px);max-width:34ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:12px;border:0;cursor:pointer;font:800 italic 18px/1 var(--display);letter-spacing:.01em;text-transform:uppercase;text-decoration:none;transition:transform .25s var(--ease),background .2s,box-shadow .25s,opacity .2s}
+.btn-red{background:var(--red-deep);color:#fff;box-shadow:0 10px 30px -10px rgba(240,51,59,.7)}
+.btn-red:hover{background:#e3232c;transform:translateY(-1px);box-shadow:0 16px 36px -12px rgba(240,51,59,.8)}
+.btn-red:active{transform:translateY(1px)}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line-2)}
+.btn-ghost:hover{border-color:var(--soft)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:28px;color:var(--soft);font-size:15px}
+.facts span{display:inline-flex;align-items:center;gap:8px}
+.facts svg{color:var(--red)}
+
+/* Comparador antes/después */
+.cmp{position:relative;aspect-ratio:1/1;border-radius:var(--r);overflow:hidden;background:var(--panel);isolation:isolate;user-select:none;-webkit-user-select:none;touch-action:pan-y;box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .after{clip-path:inset(0 0 0 var(--p,50%))}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--p,50%);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.25);pointer-events:none}
+.cmp .knob{position:absolute;top:50%;left:var(--p,50%);width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.45);pointer-events:none}
+.cmp .tag{position:absolute;bottom:14px;z-index:2;padding:6px 12px;border-radius:999px;font:800 italic 13px/1 var(--display);text-transform:uppercase;letter-spacing:.04em;pointer-events:none}
+.cmp .tag.a{left:14px;background:rgba(10,10,11,.78);color:#fff}
+.cmp .tag.d{right:14px;background:var(--red-deep);color:#fff}
+.cmp input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;z-index:3}
+.cmp input[type=range]:focus-visible + .knob{outline:3px solid var(--red-ink);outline-offset:3px}
+.hero .cmp{transform:rotate(-1.2deg)}
+
+/* Secciones */
+section{padding:64px 0}
+.sec-h{font:900 italic clamp(32px,6vw,52px)/1 var(--display);text-transform:uppercase;letter-spacing:-.02em;text-wrap:balance}
+.sec-p{color:var(--soft);margin-top:12px;max-width:52ch}
+
+/* Turnero */
+#turno{border-top:1px solid var(--line);background:linear-gradient(180deg,#0e0e10,var(--ink) 240px)}
+.book{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;margin-top:36px}
+.book>*,.book-main>*{min-width:0}
+.book-main{display:grid;grid-template-columns:minmax(0,1fr)}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px 18px}
+.step-h{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.step-n{width:32px;height:32px;flex:none;border-radius:9px;display:grid;place-items:center;background:var(--red-deep);color:#fff;font:900 italic 16px/1 var(--display)}
+.step-t{font:800 italic 22px/1.1 var(--display);text-transform:uppercase}
+.step-sub{margin-left:auto;color:var(--dim);font-size:14px}
+
+.svc{display:grid;gap:10px}
+.svc-row{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding:16px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--panel-2);cursor:pointer;transition:border-color .2s,background .2s}
+.svc-row:hover{border-color:var(--line-2)}
+.svc-row input{position:absolute;opacity:0;pointer-events:none}
+.box{width:24px;height:24px;border-radius:7px;border:2px solid var(--line-2);display:grid;place-items:center;transition:background .2s,border-color .2s}
+.box svg{width:16px;height:16px;stroke:#fff;stroke-width:3;opacity:0;transform:scale(.6);transition:opacity .2s,transform .3s var(--ease)}
+.svc-row:has(input:checked){border-color:var(--red);background:rgba(240,51,59,.08)}
+.svc-row:has(input:checked) .box{background:var(--red-deep);border-color:var(--red-deep)}
+.svc-row:has(input:checked) .box svg{opacity:1;transform:none}
+.svc-row:has(input:focus-visible){outline:2px solid var(--red-ink);outline-offset:2px}
+.svc-name{display:block;font-weight:700;font-size:17px;line-height:1.25}
+.svc-det{display:block;color:var(--dim);font-size:14.5px;margin-top:2px}
+.svc-price{font:800 italic 19px/1 var(--display);white-space:nowrap}
+.qty{grid-column:2/4;display:none;align-items:center;gap:10px;margin-top:4px}
+.svc-row:has(input:checked) .qty{display:flex}
+.qty span{color:var(--soft);font-size:15px}
+.qty-ctl{display:flex;align-items:center;border:1px solid var(--line-2);border-radius:10px;overflow:hidden;margin-left:auto}
+.qty-ctl button{width:44px;height:40px;border:0;background:transparent;cursor:pointer;font-size:20px;font-weight:700}
+.qty-ctl button:hover{background:var(--line)}
+.qty-ctl button[disabled]{opacity:.35;cursor:not-allowed}
+.qty-ctl output{min-width:32px;text-align:center;font-weight:700}
+
+.days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px;scroll-snap-type:x proximity;scrollbar-width:thin}
+.day{flex:none;scroll-snap-align:start;width:70px;padding:10px 0 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel-2);cursor:pointer;text-align:center;transition:border-color .2s,background .2s,transform .2s var(--ease)}
+.day:hover:not([disabled]){border-color:var(--line-2)}
+.day b{display:block;font:900 italic 26px/1.1 var(--display)}
+.day small{display:block;font-size:13px;color:var(--soft);text-transform:capitalize}
+.day .mo{color:var(--dim);font-size:12px}
+.day[aria-pressed=true]{background:var(--red-deep);border-color:var(--red-deep);color:#fff}
+.day[aria-pressed=true] small,.day[aria-pressed=true] .mo{color:#ffe1e2}
+.day[disabled]{opacity:.4;cursor:not-allowed}
+.day .full{display:block;font-size:11px;color:var(--red-ink);font-weight:600;margin-top:2px}
+
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:16px}
+.slot{min-height:52px;border-radius:10px;border:1px solid var(--line-2);background:transparent;cursor:pointer;font:800 italic 19px/1 var(--display);transition:border-color .2s,background .2s,color .2s}
+.slot:hover:not([disabled]){border-color:var(--red);color:#fff}
+.slot[aria-pressed=true]{background:var(--red-deep);border-color:var(--red-deep);color:#fff}
+.slot[disabled]{cursor:not-allowed;color:#5c5c64;border-color:var(--line);border-style:dashed;text-decoration:line-through;text-decoration-thickness:2px}
+.slot .st{display:block;font:600 normal 11px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;margin-top:5px;text-decoration:none}
+.slot[disabled] .st{color:#76767e}
+.legend{display:flex;gap:18px;margin-top:14px;color:var(--dim);font-size:13.5px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.empty{padding:22px;border:1px dashed var(--line-2);border-radius:var(--r-sm);color:var(--soft);text-align:center}
+.hint{color:var(--dim);font-size:14.5px;margin-top:12px}
+
+.fields{display:grid;gap:14px}
+.f label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.f label .opt{color:var(--dim);font-weight:400}
+.f input[type=text],.f input[type=tel]{width:100%;min-height:52px;padding:0 14px;border-radius:10px;border:1px solid var(--line-2);background:var(--ink);font-size:17px;transition:border-color .2s,box-shadow .2s}
+.f input::placeholder{color:#7d7d86}
+.f input:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(240,51,59,.22)}
+.f input[aria-invalid=true]{border-color:var(--red-ink)}
+.err{color:var(--red-ink);font-size:14px;margin-top:6px;display:none}
+.f.bad .err{display:block}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg label{display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 14px;border-radius:10px;border:1px solid var(--line-2);cursor:pointer;font-weight:600;line-height:1.2;margin:0}
+.seg label small{display:block;font-weight:400;color:var(--dim);font-size:13px}
+.seg input{position:absolute;opacity:0}
+.seg label:has(input:checked){border-color:var(--red);background:rgba(240,51,59,.08)}
+.seg label:has(input:focus-visible){outline:2px solid var(--red-ink);outline-offset:2px}
+.seg svg{color:var(--red)}
+
+/* Resumen */
+.sum{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px 18px}
+.sum h3{font:800 italic 22px/1 var(--display);text-transform:uppercase;margin-bottom:16px}
+.sum dl{display:grid;gap:10px;font-size:15.5px}
+.sum dl div{display:flex;justify-content:space-between;gap:12px}
+.sum dt{color:var(--dim)}
+.sum dd{text-align:right;font-weight:600}
+.sum ul{list-style:none;padding:0;margin:14px 0 0;border-top:1px solid var(--line);padding-top:14px;display:grid;gap:8px;font-size:15.5px}
+.sum li{display:flex;justify-content:space-between;gap:12px}
+.sum li span:last-child{white-space:nowrap}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
+.total b{font:900 italic 32px/1 var(--display)}
+.total small{color:var(--dim);font-size:13.5px}
+.sum .btn{width:100%;margin-top:18px;font-size:17px;padding:0 16px}
+.sum .note{color:var(--dim);font-size:13.5px;margin-top:12px;display:flex;gap:8px}
+.form-err{display:none;margin-top:14px;padding:12px 14px;border-radius:10px;background:rgba(240,51,59,.12);border:1px solid rgba(240,51,59,.4);color:#ffd3d5;font-size:15px}
+.form-err.on{display:block}
+
+/* Barra móvil */
+.bar-m{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:12px 16px calc(12px + var(--safe-b));background:rgba(19,19,21,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;align-items:center;gap:14px;transform:translateY(110%);transition:transform .45s var(--ease)}
+.bar-m.on{transform:none}
+.bar-m .t{flex:1;min-width:0}
+.bar-m .t b{display:block;font:900 italic 22px/1.05 var(--display)}
+.bar-m .t small{display:block;color:var(--soft);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-m .btn{min-height:50px;padding:0 18px;font-size:16px}
+
+/* Galería */
+.gal{display:grid;gap:18px;margin-top:32px}
+.gal figure{margin:0}
+.gal figcaption{margin-top:10px;font:800 italic 18px/1.2 var(--display);text-transform:uppercase}
+.gal figcaption span{display:block;font:400 normal 15px/1.4 var(--body);text-transform:none;color:var(--dim);margin-top:2px}
+
+/* Info */
+.info{border-top:1px solid var(--line)}
+.info-grid{display:grid;gap:22px;margin-top:28px}
+.info-item{display:flex;gap:14px}
+.info-item svg{color:var(--red);margin-top:3px}
+.info-item h4{font:800 italic 18px/1.2 var(--display);text-transform:uppercase}
+.info-item p,.info-item a{color:var(--soft);font-size:16px}
+footer{padding:36px 0 120px;border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
+footer img{height:22px;width:auto;opacity:.85}
+
+/* Éxito */
+.done{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:rgba(6,6,7,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .3s}
+.done.on{opacity:1;pointer-events:auto}
+.ticket{width:min(440px,100%);background:var(--panel);border:1px solid var(--line-2);border-radius:18px;overflow:hidden;transform:translateY(16px) scale(.98);transition:transform .5s var(--ease);box-shadow:0 40px 80px -30px #000}
+.done.on .ticket{transform:none}
+.ticket-top{position:relative;padding:26px 22px 22px;background:var(--red-deep);color:#fff;overflow:hidden}
+.ticket-top::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-62deg,transparent 0 22px,rgba(255,255,255,.07) 22px 26px)}
+.ticket-top h3{position:relative;font:900 italic 30px/1 var(--display);text-transform:uppercase}
+.ticket-top p{position:relative;margin-top:8px;color:#ffe4e5;font-size:15.5px}
+.ticket-body{padding:20px 22px 24px}
+.ticket-big{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}
+.ticket-big b{font:900 italic 40px/1 var(--display)}
+.ticket-big span{color:var(--soft)}
+.ticket .code{margin-top:10px;color:var(--dim);font-size:14px}
+.ticket .code b{color:var(--text);letter-spacing:.08em}
+.ticket .btn{width:100%;margin-top:20px}
+.btn-wa{background:#1fae5b;color:#fff;box-shadow:0 10px 30px -12px rgba(31,174,91,.7)}
+.btn-wa:hover{background:#22c065;transform:translateY(-1px)}
+.ticket .later{display:block;width:100%;margin-top:10px;min-height:44px;background:none;border:0;color:var(--soft);cursor:pointer;text-decoration:underline}
+.ticket .warn{margin-top:14px;font-size:14px;color:var(--soft);display:flex;gap:8px}
+.ticket .warn svg{color:#ffc24b}
+
+.toast{position:fixed;left:50%;top:76px;z-index:60;transform:translate(-50%,-20px);opacity:0;padding:12px 18px;border-radius:12px;background:#2a1013;border:1px solid rgba(240,51,59,.5);color:#ffd9db;font-size:15px;transition:opacity .3s,transform .4s var(--ease);max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.preview{display:none;background:#241d09;color:#ffe7a8;border-bottom:1px solid #4a3a10;font-size:13.5px;text-align:center;padding:8px 16px}
+.preview.on{display:block}
+
+@media (min-width:760px){
+  .step,.sum{padding:28px}
+  .gal{grid-template-columns:repeat(3,1fr)}
+  .info-grid{grid-template-columns:repeat(3,1fr)}
+  .fields.two{grid-template-columns:1fr 1fr}
+}
+@media (min-width:960px){
+  .hero{padding:72px 0 88px}
+  .hero .wrap{grid-template-columns:1.1fr .9fr;align-items:center;gap:56px}
+  .book{grid-template-columns:minmax(0,1fr) 360px;align-items:start}
+  .book-main{display:grid;gap:20px}
+  .sum{position:sticky;top:88px}
+  .bar-m{display:none}
+  footer{padding-bottom:40px}
+}
+@media (max-width:959px){ .book-main{gap:16px} }
+@media (max-width:420px){ .wrap{width:calc(100% - 28px)} .step{padding:20px 14px} .svc-row{padding:14px 12px;gap:12px} .hero h1{font-size:clamp(40px,12.5vw,60px)} }
+</style>
+</head>
+<body>
+<div class="preview" id="preview">Vista previa: los turnos se guardan solo en este navegador. Publicada en el servidor, quedan bloqueados para todos.</div>
+
+<header class="top">
+  <div class="wrap">
+    <a href="#" aria-label="Estación 23, inicio"><img class="logo" src="img/logo.png" alt="Estación 23" width="619" height="127"></a>
+    <a class="top-cta" id="topWa" href="https://wa.me/5493515953050" target="_blank" rel="noopener">
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.65-4.53A8.5 8.5 0 1 1 7.5 19.4L3 21z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.5-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2L9 9.5z"/></svg>
+      <span>351 595-3050</span>
+    </a>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="h1">
+  <div class="speed" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <h1 id="h1">Tu auto <em>como nuevo.</em> Sacá tu turno.</h1>
+      <p class="lead">Lavado, pulido, ópticas, motor y tapizados. Elegí el servicio y el horario, y confirmalo por WhatsApp en un toque.</p>
+      <div class="hero-actions">
+        <a class="btn btn-red" href="#turno">
+          Elegir turno
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#trabajos">Ver trabajos</a>
+      </div>
+      <div class="facts">
+        <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Turnos cada 40 min</span>
+        <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Francisco de Toledo 1630</span>
+        <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>También a domicilio</span>
+      </div>
+    </div>
+    <div class="cmp" data-cmp style="--p:52%">
+      <img src="img/exterior-antes.webp" alt="Peugeot 3008 negro sucio y opaco antes del lavado" width="720" height="720">
+      <img class="after" src="img/exterior-despues.webp" alt="El mismo Peugeot 3008 limpio y brillante después del lavado" width="720" height="720">
+      <span class="tag a">Antes</span><span class="tag d">Después</span>
+      <span class="bar"></span>
+      <input type="range" min="0" max="100" value="52" aria-label="Deslizá para comparar antes y después">
+      <span class="knob" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+    </div>
+  </div>
+</section>
+
+<section id="turno" aria-labelledby="hTurno">
+  <div class="wrap">
+    <h2 class="sec-h" id="hTurno">Reservá tu turno</h2>
+    <p class="sec-p">Los horarios tachados ya están tomados. Cuando reservás, el tuyo queda bloqueado y te abrimos WhatsApp con todo el detalle para confirmarlo.</p>
+
+    <div class="book">
+      <div class="book-main">
+        <div class="step" id="stepSvc">
+          <div class="step-h"><span class="step-n">1</span><h3 class="step-t">Servicios</h3><span class="step-sub">Podés elegir varios</span></div>
+          <div class="svc" id="svcList"></div>
+        </div>
+
+        <div class="step" id="stepDay">
+          <div class="step-h"><span class="step-n">2</span><h3 class="step-t">Día y horario</h3></div>
+          <div class="days" id="days" role="group" aria-label="Día"></div>
+          <div id="slotsWrap" aria-live="polite"></div>
+        </div>
+
+        <div class="step" id="stepData">
+          <div class="step-h"><span class="step-n">3</span><h3 class="step-t">Tus datos</h3></div>
+          <div class="fields">
+            <div class="fields two">
+              <div class="f" id="fNombre">
+                <label for="nombre">Nombre</label>
+                <input type="text" id="nombre" autocomplete="name" placeholder="Ej: Juan Pérez" maxlength="60">
+                <div class="err">Escribí tu nombre.</div>
+              </div>
+              <div class="f" id="fVehiculo">
+                <label for="vehiculo">Vehículo</label>
+                <input type="text" id="vehiculo" placeholder="Ej: Fiat Cronos gris" maxlength="60">
+                <div class="err">Contanos qué vehículo traés.</div>
+              </div>
+            </div>
+            <div class="f">
+              <label for="telefono">Tu WhatsApp <span class="opt">(opcional)</span></label>
+              <input type="tel" id="telefono" autocomplete="tel" inputmode="tel" placeholder="Ej: 351 555-1234" maxlength="30">
+            </div>
+            <div class="f">
+              <label id="lugarLbl">¿Dónde?</label>
+              <div class="seg" role="radiogroup" aria-labelledby="lugarLbl">
+                <label><input type="radio" name="lugar" value="local" checked>
+                  <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+                  <span>En el local<small>Francisco de Toledo 1630</small></span></label>
+                <label><input type="radio" name="lugar" value="domicilio">
+                  <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>
+                  <span>A domicilio<small>Córdoba y Gran Córdoba</small></span></label>
+              </div>
+            </div>
+            <div class="f" id="fDireccion" hidden>
+              <label for="direccion">Dirección</label>
+              <input type="text" id="direccion" autocomplete="street-address" placeholder="Calle, número y barrio" maxlength="120">
+              <div class="err">Necesitamos la dirección para ir.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="sum" aria-labelledby="hSum">
+        <h3 id="hSum">Tu turno</h3>
+        <dl>
+          <div><dt>Día</dt><dd id="sDia">Elegí un día</dd></div>
+          <div><dt>Hora</dt><dd id="sHora" class="num">—</dd></div>
+          <div><dt>Lugar</dt><dd id="sLugar">En el local</dd></div>
+        </dl>
+        <ul id="sSvc"><li><span style="color:var(--dim)">Todavía no elegiste servicios</span></li></ul>
+        <div class="total"><small>Total estimado</small><b class="num" id="sTotal">$0</b></div>
+        <button class="btn btn-red" id="go" type="button">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.65-4.53A8.5 8.5 0 1 1 7.5 19.4L3 21z"/></svg>
+          Reservar y confirmar
+        </button>
+        <div class="form-err" id="formErr" role="alert"></div>
+        <p class="note"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>El precio final se confirma por WhatsApp según el estado del vehículo.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="trabajos" aria-labelledby="hTrab">
+  <div class="wrap">
+    <h2 class="sec-h" id="hTrab">Antes y después</h2>
+    <p class="sec-p">Trabajos reales de Estación 23. Deslizá cada foto para ver la diferencia.</p>
+    <div class="gal">
+      <figure>
+        <div class="cmp" data-cmp>
+          <img src="img/exterior-antes.webp" alt="Carrocería con tierra antes del lavado" width="720" height="720" loading="lazy">
+          <img class="after" src="img/exterior-despues.webp" alt="Carrocería brillante después del lavado y encerado" width="720" height="720" loading="lazy">
+          <span class="tag a">Antes</span><span class="tag d">Después</span><span class="bar"></span>
+          <input type="range" min="0" max="100" value="50" aria-label="Comparar carrocería antes y después">
+          <span class="knob" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+        </div>
+        <figcaption>Carrocería<span>Lavado completo y cera</span></figcaption>
+      </figure>
+      <figure>
+        <div class="cmp" data-cmp>
+          <img src="img/llanta-antes.webp" alt="Llanta y guardabarros con barro antes" width="720" height="720" loading="lazy">
+          <img class="after" src="img/llanta-despues.webp" alt="Llanta limpia y cubierta con banda negra después" width="720" height="720" loading="lazy">
+          <span class="tag a">Antes</span><span class="tag d">Después</span><span class="bar"></span>
+          <input type="range" min="0" max="100" value="50" aria-label="Comparar llanta antes y después">
+          <span class="knob" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+        </div>
+        <figcaption>Llantas y cubiertas<span>Banda negra incluida en el lavado</span></figcaption>
+      </figure>
+      <figure>
+        <div class="cmp" data-cmp>
+          <img src="img/interior-antes.webp" alt="Interior con alfombras sucias antes" width="720" height="720" loading="lazy">
+          <img class="after" src="img/interior-despues.webp" alt="Interior limpio y alfombras impecables después" width="720" height="720" loading="lazy">
+          <span class="tag a">Antes</span><span class="tag d">Después</span><span class="bar"></span>
+          <input type="range" min="0" max="100" value="50" aria-label="Comparar interior antes y después">
+          <span class="knob" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+        </div>
+        <figcaption>Interior<span>Aspirado y limpieza detallada</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="info" aria-labelledby="hInfo">
+  <div class="wrap">
+    <h2 class="sec-h" id="hInfo">Dónde estamos</h2>
+    <div class="info-grid">
+      <div class="info-item">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <div><h4>Local</h4><a href="https://www.google.com/maps/search/?api=1&query=Francisco+de+Toledo+1630+C%C3%B3rdoba" target="_blank" rel="noopener">Francisco de Toledo 1630, Córdoba</a></div>
+      </div>
+      <div class="info-item">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>
+        <div><h4>A domicilio</h4><p>Córdoba Capital y Gran Córdoba</p></div>
+      </div>
+      <div class="info-item">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>
+        <div><h4>Instagram</h4><a href="https://www.instagram.com/estacion23.cba/" target="_blank" rel="noopener">@estacion23.cba</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="img/logo.png" alt="Estación 23" width="619" height="127">
+    <span>Estética vehicular · Córdoba</span>
+  </div>
+</footer>
+
+<div class="bar-m" id="barM" aria-hidden="true">
+  <div class="t"><b class="num" id="mTotal">$0</b><small id="mInfo">Elegí servicio, día y hora</small></div>
+  <button class="btn btn-red" id="goM" type="button" tabindex="-1">Reservar</button>
+</div>
+
+<div class="done" id="done" role="dialog" aria-modal="true" aria-labelledby="dH">
+  <div class="ticket">
+    <div class="ticket-top"><h3 id="dH">¡Turno reservado!</h3><p>Ya nadie más puede tomar este horario. Falta un paso: mandanos el WhatsApp para confirmarlo.</p></div>
+    <div class="ticket-body">
+      <div class="ticket-big"><b class="num" id="dHora"></b><span id="dDia"></span></div>
+      <p class="code">Código de turno: <b id="dCode"></b></p>
+      <a class="btn btn-wa" id="dWa" href="#" target="_blank" rel="noopener">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.65-4.53A8.5 8.5 0 1 1 7.5 19.4L3 21z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.5-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2L9 9.5z"/></svg>
+        Enviar WhatsApp
+      </a>
+      <p class="warn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9.5 17h-19L12 3z"/><path d="M12 10v4M12 17h.01"/></svg>Si no confirmás por WhatsApp, el turno puede liberarse.</p>
+      <button class="later" id="dClose" type="button">Cerrar</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+'use strict';
+// Si el turnero se sirve desde otro dominio, poné acá la URL del servidor (ej: "https://estacion23.up.railway.app")
+const API_BASE = '';
+
+// Config por defecto (la misma que server.js). Se usa en modo vista previa.
+const DEFAULT_CFG = {
+  whatsapp:'5493515953050', intervaloMin:40, diasAdelante:14,
+  horarios:{0:null,1:{desde:'08:00',hasta:'18:00'},2:{desde:'08:00',hasta:'18:00'},3:{desde:'08:00',hasta:'18:00'},4:{desde:'08:00',hasta:'18:00'},5:{desde:'08:00',hasta:'18:00'},6:{desde:'08:00',hasta:'13:20'}},
+  servicios:[
+    {id:'lavado',nombre:'Lavado de vehículo',detalle:'Interior y exterior, banda negra y cera',precio:15000},
+    {id:'pulido',nombre:'Pulido completo',detalle:'Pulido de toda la carrocería',precio:100000},
+    {id:'opticas',nombre:'Restauración de ópticas',detalle:'Pulido y sellado · precio por óptica',precio:30000,porUnidad:true,maxUnidades:4},
+    {id:'motor',nombre:'Limpieza de motor',detalle:'Desengrase y limpieza del vano motor',precio:30000},
+    {id:'tapizados',nombre:'Limpieza de tapizados',detalle:'Techo, butacas, piso completo y baúl',precio:60000}
+  ]
+};
+
+const $ = s => document.querySelector(s);
+const money = n => '$' + n.toLocaleString('es-AR');
+const S = { cfg:DEFAULT_CFG, dias:[], qty:{}, fecha:null, hora:null, modo:'api', enviando:false };
+
+// ───────── Fechas ─────────
+const pad = n => String(n).padStart(2,'0');
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y,m-1,d); };
+const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+const fmtLargo = s => cap(parse(s).toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'}));
+const fmtCorto = s => parse(s).toLocaleDateString('es-AR',{weekday:'short',day:'numeric',month:'numeric'});
+const aMin = h => { const [a,b] = h.split(':').map(Number); return a*60+b; };
+const aHH = m => `${pad(Math.floor(m/60))}:${pad(m%60)}`;
+
+// ───────── Modo vista previa (sin servidor) ─────────
+const LS = 'e23_turnos_preview';
+function lsLeer(){ try { return JSON.parse(localStorage.getItem(LS)) || []; } catch { return []; } }
+function lsGuardar(v){ try { localStorage.setItem(LS, JSON.stringify(v)); } catch {} }
+function dispLocal(){
+  const ahora = new Date(), hoy = iso(ahora), minAhora = ahora.getHours()*60+ahora.getMinutes();
+  const tomadas = lsLeer(), dias = [];
+  for (let i=0;i<S.cfg.diasAdelante;i++){
+    const d = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate()+i), f = iso(d);
+    const h = S.cfg.horarios[d.getDay()], slots = [];
+    if (h) for (let t=aMin(h.desde); t<=aMin(h.hasta); t+=S.cfg.intervaloMin){
+      const hora = aHH(t);
+      slots.push({hora, libre: !tomadas.some(r=>r.fecha===f&&r.hora===hora) && !(f===hoy && t<=minAhora+20)});
+    }
+    dias.push({fecha:f, abierto:slots.length>0, slots});
+  }
+  return {hoy, dias};
+}
+
+// ───────── API ─────────
+async function api(path, opts){
+  const r = await fetch(API_BASE + path, {headers:{'Content-Type':'application/json'}, ...opts});
+  let body = {}; try { body = await r.json(); } catch {}
+  if (!r.ok) { const e = new Error(body.error || 'No pudimos conectar. Probá de nuevo.'); e.status = r.status; throw e; }
+  return body;
+}
+async function cargarDisponibilidad(){
+  if (S.modo === 'local') { S.dias = dispLocal().dias; return; }
+  const d = await api('/api/disponibilidad');
+  S.dias = d.dias;
+}
+
+// ───────── Render: servicios ─────────
+const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+function renderServicios(){
+  const box = $('#svcList'); box.textContent = '';
+  S.cfg.servicios.forEach(s => {
+    const row = document.createElement('label'); row.className = 'svc-row';
+    row.innerHTML = `<input type="checkbox" value="${s.id}"><span class="box">${CHECK}</span>
+      <span><span class="svc-name"></span><span class="svc-det"></span></span>
+      <span class="svc-price num"></span>` + (s.porUnidad ? `<span class="qty"><span>¿Cuántas ópticas?</span>
+      <span class="qty-ctl"><button type="button" data-d="-1" aria-label="Una óptica menos">−</button><output class="num">2</output><button type="button" data-d="1" aria-label="Una óptica más">+</button></span></span>` : '');
+    row.querySelector('.svc-name').textContent = s.nombre;
+    row.querySelector('.svc-det').textContent = s.detalle;
+    row.querySelector('.svc-price').textContent = money(s.precio) + (s.porUnidad ? ' c/u' : '');
+    const cb = row.querySelector('input');
+    cb.addEventListener('change', () => {
+      if (cb.checked) S.qty[s.id] = s.porUnidad ? (S.qty[s.id] || 2) : 1; else delete S.qty[s.id];
+      if (s.porUnidad) syncQty(row, s);
+      resumen();
+    });
+    if (s.porUnidad) {
+      row.querySelectorAll('.qty-ctl button').forEach(b => b.addEventListener('click', e => {
+        e.preventDefault(); e.stopPropagation();
+        S.qty[s.id] = Math.min(Math.max((S.qty[s.id]||2) + Number(b.dataset.d), 1), s.maxUnidades||4);
+        syncQty(row, s); resumen();
+      }));
+      row.querySelector('.qty').addEventListener('click', e => e.preventDefault());
+    }
+    box.appendChild(row);
+  });
+}
+function syncQty(row, s){
+  const q = S.qty[s.id] || 2;
+  row.querySelector('output').textContent = q;
+  const [menos, mas] = row.querySelectorAll('.qty-ctl button');
+  menos.disabled = q <= 1; mas.disabled = q >= (s.maxUnidades||4);
+}
+
+// ───────── Render: días y horarios ─────────
+function renderDias(){
+  const box = $('#days'); box.textContent = '';
+  if (S.fecha && !S.dias.some(d => d.fecha === S.fecha && d.slots.some(x => x.libre))) S.fecha = null;
+  if (!S.fecha) { const p = S.dias.find(d => d.slots.some(x => x.libre)); S.fecha = p ? p.fecha : null; }
+  S.dias.forEach(d => {
+    const libres = d.slots.filter(x => x.libre).length, dt = parse(d.fecha);
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'day';
+    b.setAttribute('aria-pressed', d.fecha === S.fecha);
+    b.disabled = !libres;
+    b.innerHTML = `<small></small><b class="num">${dt.getDate()}</b><span class="mo"></span>`;
+    b.querySelector('small').textContent = dt.toLocaleDateString('es-AR',{weekday:'short'}).replace('.','');
+    b.querySelector('.mo').textContent = dt.toLocaleDateString('es-AR',{month:'short'}).replace('.','');
+    if (!d.abierto) b.insertAdjacentHTML('beforeend','<span class="full">Cerrado</span>');
+    else if (!libres) b.insertAdjacentHTML('beforeend','<span class="full">Completo</span>');
+    b.setAttribute('aria-label', fmtLargo(d.fecha) + (d.abierto ? (libres ? `, ${libres} horarios libres` : ', completo') : ', cerrado'));
+    b.addEventListener('click', () => { S.fecha = d.fecha; S.hora = null; renderDias(); renderSlots(); resumen(); });
+    box.appendChild(b);
+  });
+}
+function renderSlots(){
+  const w = $('#slotsWrap'); w.textContent = '';
+  const d = S.dias.find(x => x.fecha === S.fecha);
+  if (!d) { w.innerHTML = '<div class="empty" style="margin-top:16px">No quedan horarios libres en los próximos días. Escribinos por WhatsApp y lo coordinamos.</div>'; return; }
+  if (S.hora && !d.slots.some(x => x.hora === S.hora && x.libre)) S.hora = null;
+  const g = document.createElement('div'); g.className = 'slots'; g.setAttribute('role','group'); g.setAttribute('aria-label','Horario');
+  d.slots.forEach(x => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'slot num';
+    b.innerHTML = `${x.hora}<span class="st">${x.libre ? 'Libre' : 'Ocupado'}</span>`;
+    b.disabled = !x.libre;
+    b.setAttribute('aria-pressed', x.hora === S.hora);
+    b.setAttribute('aria-label', `${x.hora} ${x.libre ? 'libre' : 'ocupado'}`);
+    b.addEventListener('click', () => {
+      S.hora = x.hora;
+      g.querySelectorAll('.slot').forEach(s => s.setAttribute('aria-pressed', s === b));
+      resumen();
+    });
+    g.appendChild(b);
+  });
+  w.appendChild(g);
+  w.insertAdjacentHTML('beforeend','<div class="legend"><span><i style="background:var(--red-deep)"></i>Tu elección</span><span><i style="border:1px dashed #5c5c64"></i>Ocupado</span></div>');
+}
+
+// ───────── Resumen ─────────
+function seleccion(){
+  return S.cfg.servicios.filter(s => S.qty[s.id]).map(s => ({id:s.id, nombre:s.nombre, cantidad:S.qty[s.id], subtotal:s.precio*S.qty[s.id]}));
+}
+const lugar = () => document.querySelector('input[name=lugar]:checked').value;
+function resumen(){
+  const sel = seleccion(), total = sel.reduce((a,s)=>a+s.subtotal,0);
+  $('#sDia').textContent = S.fecha ? fmtLargo(S.fecha) : 'Elegí un día';
+  $('#sHora').textContent = S.hora ? S.hora + ' hs' : '—';
+  $('#sLugar').textContent = lugar() === 'domicilio' ? 'A domicilio' : 'En el local';
+  const ul = $('#sSvc'); ul.textContent = '';
+  if (!sel.length) ul.innerHTML = '<li><span style="color:var(--dim)">Todavía no elegiste servicios</span></li>';
+  sel.forEach(s => { const li = document.createElement('li'); li.innerHTML = '<span></span><span class="num"></span>';
+    li.firstChild.textContent = s.nombre + (s.cantidad > 1 ? ` ×${s.cantidad}` : ''); li.lastChild.textContent = money(s.subtotal); ul.appendChild(li); });
+  $('#sTotal').textContent = money(total);
+  $('#mTotal').textContent = money(total);
+  const falta = !sel.length ? 'Elegí al menos un servicio' : !S.hora ? 'Elegí día y horario' : `${fmtCorto(S.fecha)} · ${S.hora} hs`;
+  $('#mInfo').textContent = falta;
+  $('#barM').classList.toggle('on', sel.length > 0 || !!S.hora);
+}
+
+// ───────── Validación y envío ─────────
+function marcar(id, bad){ const f = $('#'+id); f.classList.toggle('bad', bad); f.querySelector('input').setAttribute('aria-invalid', bad); }
+function validar(){
+  const sel = seleccion();
+  if (!sel.length) return {msg:'Elegí al menos un servicio.', el:'#stepSvc'};
+  if (!S.fecha || !S.hora) return {msg:'Elegí el día y el horario.', el:'#stepDay'};
+  const n = $('#nombre').value.trim(), v = $('#vehiculo').value.trim(), dir = $('#direccion').value.trim();
+  marcar('fNombre', n.length < 2); marcar('fVehiculo', v.length < 2);
+  const dom = lugar() === 'domicilio'; marcar('fDireccion', dom && dir.length < 4);
+  if (n.length < 2) return {msg:'Falta tu nombre.', el:'#nombre', focus:true};
+  if (v.length < 2) return {msg:'Falta el vehículo.', el:'#vehiculo', focus:true};
+  if (dom && dir.length < 4) return {msg:'Falta la dirección para ir a domicilio.', el:'#direccion', focus:true};
+  return null;
+}
+function mensajeWa(r){
+  const lineas = [
+    'Hola Estación 23! Quiero confirmar mi turno:',
+    '',
+    `Día: ${fmtLargo(r.fecha)}`,
+    `Hora: ${r.hora} hs`,
+    `Servicios: ${r.servicios.map(s => s.nombre + (s.cantidad>1?` x${s.cantidad}`:'') + ` (${money(s.subtotal)})`).join(', ')}`,
+    `Total estimado: ${money(r.total)}`,
+    `Vehículo: ${r.vehiculo}`,
+    `Lugar: ${r.lugar === 'domicilio' ? 'A domicilio, ' + r.direccion : 'En el local (Francisco de Toledo 1630)'}`,
+    `Nombre: ${r.nombre}`,
+  ];
+  if (r.telefono) lineas.push(`Mi WhatsApp: ${r.telefono}`);
+  lineas.push('', `Código de turno: ${r.id}`);
+  return `https://wa.me/${S.cfg.whatsapp}?text=${encodeURIComponent(lineas.join('\n'))}`;
+}
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(()=>t.classList.remove('on'), 4200); }
+function errorForm(msg){ const e = $('#formErr'); e.textContent = msg; e.classList.toggle('on', !!msg); }
+
+async function reservar(){
+  if (S.enviando) return;
+  errorForm('');
+  const v = validar();
+  if (v) {
+    errorForm(v.msg); toast(v.msg);
+    const el = $(v.el); el.scrollIntoView({behavior:'smooth', block:'center'}); if (v.focus) setTimeout(()=>el.focus({preventScroll:true}), 350);
+    return;
+  }
+  const datos = {
+    fecha:S.fecha, hora:S.hora,
+    servicios: seleccion().map(s => ({id:s.id, cantidad:s.cantidad})),
+    nombre:$('#nombre').value.trim(), vehiculo:$('#vehiculo').value.trim(), telefono:$('#telefono').value.trim(),
+    lugar:lugar(), direccion:$('#direccion').value.trim()
+  };
+  S.enviando = true; setBusy(true);
+  try {
+    let r;
+    if (S.modo === 'local') {
+      const lista = lsLeer();
+      if (lista.some(x => x.fecha === datos.fecha && x.hora === datos.hora)) { const e = new Error('Ese turno ya está tomado. Elegí otro horario.'); e.status = 409; throw e; }
+      const sel = seleccion();
+      r = {...datos, id: Math.random().toString(16).slice(2,10).toUpperCase(), servicios: sel, total: sel.reduce((a,s)=>a+s.subtotal,0)};
+      lista.push(r); lsGuardar(lista);
+    } else {
+      r = await api('/api/reservas', {method:'POST', body: JSON.stringify(datos)});
+    }
+    exito(r);
+  } catch (e) {
+    errorForm(e.message); toast(e.message);
+    if (e.status === 409) { S.hora = null; await refrescar(); $('#stepDay').scrollIntoView({behavior:'smooth', block:'start'}); }
+  } finally { S.enviando = false; setBusy(false); }
+}
+function setBusy(b){ ['#go','#goM'].forEach(s => { const x = $(s); x.disabled = b; x.setAttribute('aria-busy', b); }); $('#go').lastChild.textContent = b ? ' Reservando…' : ' Reservar y confirmar'; }
+
+function exito(r){
+  const url = mensajeWa(r);
+  $('#dHora').textContent = r.hora + ' hs';
+  $('#dDia').textContent = fmtLargo(r.fecha);
+  $('#dCode').textContent = r.id;
+  $('#dWa').href = url;
+  const d = $('#done'); d.classList.add('on'); $('#dWa').focus();
+  // Intentamos abrir WhatsApp directo; si el navegador lo bloquea, queda el botón.
+  try { const w = window.open(url, '_blank', 'noopener'); } catch {}
+  S.hora = null;
+  document.querySelectorAll('#svcList input').forEach(i => { i.checked = false; });
+  S.qty = {};
+  refrescar(); resumen();
+}
+function cerrarExito(){ $('#done').classList.remove('on'); }
+
+async function refrescar(){
+  try { await cargarDisponibilidad(); renderDias(); renderSlots(); resumen(); } catch (e) { /* reintenta en el próximo ciclo */ }
+}
+
+// ───────── Comparador ─────────
+function initCmp(){
+  document.querySelectorAll('[data-cmp]').forEach(c => {
+    const r = c.querySelector('input[type=range]');
+    const set = v => c.style.setProperty('--p', v + '%');
+    set(r.value);
+    r.addEventListener('input', () => set(r.value));
+  });
+}
+
+// ───────── Arranque ─────────
+async function init(){
+  initCmp();
+  try {
+    const cfg = await api('/api/config');
+    S.cfg = cfg; S.modo = 'api';
+    $('#topWa').href = `https://wa.me/${cfg.whatsapp}`;
+  } catch {
+    S.modo = 'local'; $('#preview').classList.add('on');
+  }
+  renderServicios();
+  const cargando = $('#slotsWrap'); cargando.innerHTML = '<p class="hint">Cargando horarios…</p>';
+  try { await cargarDisponibilidad(); }
+  catch { if (S.modo === 'api') { S.modo = 'local'; $('#preview').classList.add('on'); S.dias = dispLocal().dias; } }
+  renderDias(); renderSlots(); resumen();
+
+  document.querySelectorAll('input[name=lugar]').forEach(i => i.addEventListener('change', () => {
+    const dom = lugar() === 'domicilio'; $('#fDireccion').hidden = !dom; if (dom) $('#direccion').focus(); resumen();
+  }));
+  ['nombre','vehiculo','direccion'].forEach(id => $('#'+id).addEventListener('input', () => marcar('f'+id[0].toUpperCase()+id.slice(1), false)));
+  $('#go').addEventListener('click', reservar);
+  $('#goM').addEventListener('click', reservar);
+  $('#dClose').addEventListener('click', cerrarExito);
+  $('#done').addEventListener('click', e => { if (e.target.id === 'done') cerrarExito(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarExito(); });
+  setInterval(refrescar, 30000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refrescar(); });
+}
+init();
+})();
+</script>
+</body>
+</html>
